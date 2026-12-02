@@ -1,0 +1,22 @@
+environment:
+  # THE LIVE BOOK. This repository/folder is one of two books and never both.
+  # `enable_live_trading` here is this book's identity; the process still refuses
+  # to boot unless the OWNER has armed the environment variable
+  # ENABLE_LIVE_TRADING=true. Nothing in this repo ever sets or fills that
+  # variable (AGENTS.md rule 2) — see src/core/book_mode.ts.
+  enable_live_trading: true
+
+wallets:
+  # The real polymarket.us account strategy. This wallet used to live in the DRY
+  # config; it moved here when the books were separated (2026-12-02), and the DRY
+  # book now refuses to boot if a live wallet appears in its config at all.
+  - id: live_cross_market_arb
+    mode: LIVE
+    strategy: cross_market_arbitrage
+    capital: 100
+    risk_limits:
+      max_position_size: 20
+      max_exposure_per_market: 30
+      max_daily_loss: 15
+      max_open_trades: 10
+      max_drawdown: 0.2
